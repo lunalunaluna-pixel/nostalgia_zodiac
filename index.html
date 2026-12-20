@@ -1930,14 +1930,78 @@
       const cols = state.currentSlip.columns;
       const hitCol = cols.find(c => c.nums.includes(state.landedNumber)) || cols[2];
       state.favorites.unshift({
-        zodiac: z.zh, num: state.landedNumber, rank: hitCol.rank,
-        stars: '★'.repeat(hitCol.stars), serial: state.currentSlip.serial,
-        time: new Date().toLocaleDateString('zh-TW')
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        zodiac: z.zh,
+        zodiacEn: z.en,
+        num: state.landedNumber,
+        rank: hitCol.rank,
+        stars: '★'.repeat(hitCol.stars),
+        serial: state.currentSlip.serial,
+        time: new Date().toLocaleDateString('zh-TW'),
+        columns: JSON.parse(JSON.stringify(cols)),
+        fortune: { ...state.currentSlip.fortune }
       });
       state.favorites = state.favorites.slice(0, 20);
       localStorage.setItem('zodiac_favs_85872', JSON.stringify(state.favorites));
       updateFavBadge();
       setStatus(`已收藏【${z.zh}・${state.landedNumber} 號 ${hitCol.rank}】`);
+    }
+
+    function openFavoriteSlip(index) {
+      const fav = state.favorites[index];
+      if (!fav) return;
+      const zObj = ZODIAC_DATA.find(z => z.zh === fav.zodiac) || ZODIAC_DATA[getSelectedIdx()];
+      const hitNum = Number(fav.num) || 1;
+      const cols = Array.isArray(fav.columns) && fav.columns.length
+        ? fav.columns
+        : generateRandomSlip().columns;
+      const hitCol = cols.find(c => Array.isArray(c.nums) && c.nums.includes(hitNum)) || cols[2];
+      const fortune = fav.fortune || {
+        love: '此為早期收藏紀錄，籤詩內容以當時抽籤為準。',
+        study: '保持步調，穩紮穩打就能迎來好消息。',
+        wealth: '量入為出，留心小確幸。'
+      };
+
+      document.getElementById('slip-zodiac-title').textContent = `${fav.zodiac} ${fav.zodiacEn || zObj.en}`;
+      document.getElementById('slip-hit-num').textContent = String(hitNum);
+      document.getElementById('slip-hit-rank').textContent = `${fav.rank || hitCol.rank} ${fav.stars || '★'.repeat(hitCol.stars)}`;
+      document.getElementById('slip-serial-no').textContent = fav.serial || 'NO. ----';
+
+      document.getElementById('slip-row-numbers').innerHTML = cols.map(col => `
+        <td><div style="display:flex;flex-direction:column;align-items:center;">
+          ${col.nums.map(n => `<span class="num-circle ${n === hitNum ? 'num-circle-hit' : ''}">${n}</span>`).join('')}
+        </div></td>
+      `).join('') + `<th style="background:#ead0da;width:28px;"><div class="vertical-rl" style="font-size:10.5px;font-weight:800;letter-spacing:0.2em;margin:0 auto;padding:5px 0;">轉盤號碼</div></th>`;
+
+      document.getElementById('slip-row-stars').innerHTML = cols.map(col => `
+        <td style="${col.rank === hitCol.rank ? 'background:#fee2e2;' : ''}">
+          <div class="vertical-rl" style="font-size:11.5px;line-height:1;letter-spacing:0.1em;margin:0 auto;padding:4px 0;">${'★'.repeat(col.stars)}</div>
+        </td>
+      `).join('') + `<th style="background:#ead0da;"><div class="vertical-rl" style="font-size:10.5px;font-weight:800;letter-spacing:0.18em;margin:0 auto;padding:4px 0;">幸運指數</div></th>`;
+
+      document.getElementById('slip-row-ranks').innerHTML = cols.map(col => `
+        <td style="${col.rank === hitCol.rank ? 'background:#fecaca;color:#991b1b;font-weight:900;' : 'font-weight:700;'}">
+          <div class="vertical-rl" style="font-size:11.5px;letter-spacing:0.18em;margin:0 auto;padding:4px 0;">${col.rank}</div>
+        </td>
+      `).join('') + `<th style="background:#ead0da;"><div class="vertical-rl" style="font-size:10.5px;font-weight:800;letter-spacing:0.3em;margin:0 auto;padding:4px 0;">運勢</div></th>`;
+
+      document.getElementById('slip-vertical-content').innerHTML = `
+        <p><strong style="color:#591529;">▲戀愛運</strong>　${fortune.love}</p>
+        <p><strong style="color:#591529;">▲學業運</strong>　${fortune.study}</p>
+        <p><strong style="color:#591529;">▲財運</strong>　${fortune.wealth}</p>
+      `;
+
+      document.getElementById('collection-modal').classList.add('hidden');
+      document.getElementById('fortune-modal').classList.remove('hidden');
+    }
+
+    function deleteFavorite(index) {
+      if (index < 0 || index >= state.favorites.length) return;
+      const removed = state.favorites[index];
+      state.favorites.splice(index, 1);
+      localStorage.setItem('zodiac_favs_85872', JSON.stringify(state.favorites));
+      renderCollection();
+      setStatus(`已刪除收藏【${removed.zodiac}・${removed.num} 號】`);
     }
 
     function renderCollection() {
@@ -1947,19 +2011,34 @@
         list.innerHTML = `<div style="text-align:center;color:#6b4e43;font-size:12px;padding:22px 0;">尚未收藏任何籤詩</div>`;
         return;
       }
-      list.innerHTML = state.favorites.map(f => `
-        <div class="col-item">
-          <div>
+      list.innerHTML = state.favorites.map((f, idx) => `
+        <div class="col-item" data-col-idx="${idx}" style="cursor:pointer;gap:8px;">
+          <div style="min-width:0;flex:1;">
             <strong style="color:#3b1c26;">${f.zodiac}</strong>
             <span style="color:#6b4e43;margin-left:6px;">${f.num} 號</span>
             <div style="font-size:10px;color:#7a4b5a;font-family:'Courier New',monospace;">${f.serial || ''}</div>
           </div>
-          <div style="text-align:right;">
+          <div style="text-align:right;flex-shrink:0;">
             <div style="font-weight:900;color:#991b1b;">${f.rank} ${f.stars}</div>
             <div style="font-size:10px;color:#6b4e43;">${f.time}</div>
           </div>
+          <button type="button" class="col-del-btn" data-del-idx="${idx}" title="刪除這筆收藏" aria-label="刪除這筆收藏" style="flex-shrink:0;border:none;border-radius:7px;background:#7f1d1d;color:#fff;font-size:11px;font-weight:800;padding:6px 8px;cursor:pointer;">刪除</button>
         </div>
       `).join('');
+
+      list.querySelectorAll('.col-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const idx = Number(item.dataset.colIdx);
+          openFavoriteSlip(idx);
+        });
+      });
+      list.querySelectorAll('.col-del-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const idx = Number(btn.dataset.delIdx);
+          deleteFavorite(idx);
+        });
+      });
     }
 
     const canvas = document.getElementById('roulette-canvas');
