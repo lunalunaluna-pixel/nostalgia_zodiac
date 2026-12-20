@@ -162,32 +162,34 @@
     }
 
     main {
-      flex: 0 1 auto;
+      flex: 1 1 auto;
       min-height: 0;
       width: 100%;
-      max-width: 1120px;
-      margin-top: auto;
-      padding: 2px 12px 4px;
+      max-width: 1260px;
+      margin: auto 0;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 44px;
       position: relative;
       z-index: 10;
     }
 
     .side-left {
-      width: 214px;
+      width: 244px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .side-right {
-      width: 208px;
+      width: 244px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .info-card {
@@ -288,8 +290,8 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.26);
     }
     .rot-btn:active { transform: translateY(-50%) scale(0.9); }
-    .rot-left { left: -46px; }
-    .rot-right { right: -46px; }
+    .rot-left { left: -54px; }
+    .rot-right { right: -54px; }
 
     .machine-wrapper {
       position: relative;
@@ -341,8 +343,8 @@
 
     .true-sphere {
       position: relative;
-      width: 276px;
-      height: 276px;
+      width: 316px;
+      height: 316px;
       border-radius: 50%;
       overflow: hidden;
       z-index: 6;
@@ -441,9 +443,9 @@
     .zodiac-viewport {
       position: relative;
       width: 100%;
-      height: 95px;
+      height: 112px;
       overflow: hidden;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .zodiac-slot {
@@ -522,8 +524,8 @@
     /* 嵌在球形機身正面下方的白色拉桿、軌道與褐色卡榫 */
     .side-lever-wrap {
       position: relative;
-      width: 124px;
-      height: 24px;
+      width: 142px;
+      height: 26px;
       border-radius: 12px;
       background: linear-gradient(180deg, #2a120c 0%, #1a0a06 100%);
       border: 1.5px solid #4d261a;
@@ -606,7 +608,7 @@
     }
 
     .side-lever-wrap.flicked .side-lever-knob {
-      transform: translateY(-50%) translateX(-76px) scale(0.96);
+      transform: translateY(-50%) translateX(-92px) scale(0.96);
     }
 
     .lever-lock-hint {
@@ -632,9 +634,9 @@
 
     .petal-base-wrap {
       position: relative;
-      width: 220px;
-      height: 52px;
-      margin-top: -16px;
+      width: 252px;
+      height: 60px;
+      margin-top: -19px;
       z-index: 3;
       display: flex;
       justify-content: center;
@@ -686,9 +688,9 @@
     }
 
     .table-shadow {
-      width: 236px;
-      height: 16px;
-      margin-top: -11px;
+      width: 276px;
+      height: 20px;
+      margin-top: -14px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(12, 4, 1, 0.78) 0%, rgba(18, 8, 4, 0.48) 48%, transparent 74%);
       z-index: 1;
@@ -701,7 +703,13 @@
       font-size: 11.5px;
       font-weight: 800;
       color: var(--brown-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .tray-title-main {
+      color: #4a251b;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
     }
 
     .tray-body {
@@ -722,8 +730,8 @@
     }
     .ntd-coin:hover { transform: scale(1.06); }
     .ntd-coin:active { transform: scale(0.94); }
-    .coin-sm { font-size: 7.5px; font-weight: 900; }
-    .coin-lg { font-size: 14px; font-weight: 900; line-height: 1.05; }
+    .coin-lg { font-size: 16.5px; font-weight: 900; line-height: 1.08; letter-spacing: 0.06em; }
+    .coin-sm { font-size: 10px; font-weight: 900; line-height: 1; margin-top: 1px; letter-spacing: 0.04em; }
 
     .action-stack {
       width: 100%;
@@ -924,11 +932,29 @@
     .collection-list { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
     .col-item { background: #f5e2e9; border: 1px solid #b58399; border-radius: 10px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
 
+    @media (min-width: 861px) {
+      .true-sphere { width: 372px; height: 372px; }
+      .zodiac-viewport { height: 132px; }
+      .side-lever-wrap { width: 166px; height: 30px; }
+      .side-lever-wrap.flicked .side-lever-knob {
+        transform: translateY(-50%) translateX(-110px) scale(0.96);
+      }
+      .petal-base-wrap { width: 300px; height: 70px; margin-top: -22px; }
+      .table-shadow { width: 324px; height: 22px; margin-top: -15px; }
+    }
+
     @media (max-width: 860px) {
       main {
+        flex: 0 0 auto;
         flex-direction: column;
         justify-content: center;
-        gap: 6px;
+        gap: 8px;
+        margin: auto 0 6px;
+        padding-bottom: 4px;
+      }
+      footer {
+        padding-top: 2px;
+        margin-bottom: auto;
       }
       .side-left { display: none; }
       .side-right {
@@ -947,16 +973,7 @@
       }
       .action-stack { flex: 1; }
       .btn-primary { min-height: 48px; padding: 12px 8px; font-size: 12px; }
-      .rot-left { left: -40px; }
-      .rot-right { right: -40px; }
-    }
-
-    @media (max-height: 680px) {
-      .true-sphere { width: 244px; height: 244px; }
-      .petal-base-wrap { width: 196px; height: 46px; margin-top: -14px; }
-      .zodiac-viewport { height: 83px; }
-      .center-slot-overlay { top: 4px; }
-      .side-lever-wrap { width: 108px; height: 22px; }
+      .rot-btn { display: none; }
     }
   
     .flying-coin {
@@ -1107,13 +1124,12 @@
     <aside class="side-right">
       <div class="info-card">
         <div class="tray-header">
+          <div class="tray-title-main">懷舊星座占卜機</div>
           <span>投幣零錢盤</span>
-          <span style="color:#4a251b;font-weight:900;">懷舊星座占卜機</span>
           <span style="color:#6b4e43;">目前：<strong id="current-zodiac-name" style="color:#2e150f;">白羊座</strong></span>
         </div>
         <div class="tray-body">
           <div id="draggable-coin" class="ntd-coin" draggable="true" title="拖曳至投幣孔，或直接點擊">
-            <span class="coin-sm">中華民國</span>
             <span class="coin-lg">拾圓</span>
             <span class="coin-sm">10</span>
           </div>
@@ -1564,13 +1580,13 @@
       elViewport.innerHTML = '';
       ZODIAC_DATA.forEach(z => {
         const el = document.createElement('div');
-        el.style.cssText = 'position:absolute;top:0;left:50%;width:100px;height:100%;margin-left:-50px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;will-change:transform;';
+        el.style.cssText = 'position:absolute;top:0;left:50%;width:130px;height:100%;margin-left:-65px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;will-change:transform;';
         el.innerHTML = `
           <div class="zodiac-slot"></div>
-          <svg viewBox="0 0 60 46" style="width:50px;height:38px;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.45));">${z.svg}</svg>
-          <div style="font-size:8px;font-weight:800;letter-spacing:0.1em;color:#f6e29c;line-height:1;">${z.en}</div>
-          <div style="font-size:11.5px;font-weight:900;letter-spacing:0.1em;color:#ffffff;line-height:1.2;">${z.zh}</div>
-          <div style="font-size:8px;font-weight:600;color:rgba(248,243,235,0.86);line-height:1;">${z.dates}</div>
+          <svg viewBox="0 0 60 46" style="width:66px;height:50px;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.45));">${z.svg}</svg>
+          <div style="font-size:9.5px;font-weight:800;letter-spacing:0.1em;color:#f6e29c;line-height:1.1;">${z.en}</div>
+          <div style="font-size:14px;font-weight:900;letter-spacing:0.1em;color:#ffffff;line-height:1.25;">${z.zh}</div>
+          <div style="font-size:9.5px;font-weight:600;color:rgba(248,243,235,0.88);line-height:1.1;">${z.dates}</div>
         `;
         elViewport.appendChild(el);
         zodiacNodes.push(el);
@@ -1660,7 +1676,7 @@
 
       const fc = document.createElement('div');
       fc.className = 'flying-coin';
-      fc.innerHTML = `<span class="coin-sm">中華民國</span><span class="coin-lg">拾圓</span><span class="coin-sm">10</span>`;
+      fc.innerHTML = `<span class="coin-lg">拾圓</span><span class="coin-sm">10</span>`;
       fc.style.left = `${startX}px`;
       fc.style.top = `${startY}px`;
       document.body.appendChild(fc);
@@ -2158,6 +2174,7 @@
         leverKnob.style.transform = '';
       }
 
+      let leverMoved = false;
       elSideLever.addEventListener('pointerdown', e => {
         if (state.isSpinning) return;
         e.stopPropagation();
@@ -2171,26 +2188,33 @@
           return;
         }
         leverDragging = true;
+        leverMoved = false;
         leverStartX = e.clientX;
         leverCurOffset = 0;
         elSideLever.classList.add('dragging');
-        elSideLever.setPointerCapture(e.pointerId);
+        try { elSideLever.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
       elSideLever.addEventListener('pointermove', e => {
         if (!leverDragging || state.isSpinning) return;
         const maxTravel = getLeverMaxTravel();
-        const dx = Math.min(0, Math.max(-maxTravel, e.clientX - leverStartX));
+        const rawDx = e.clientX - leverStartX;
+        if (Math.abs(rawDx) > 4) leverMoved = true;
+        const dx = Math.min(0, Math.max(-maxTravel, rawDx));
         leverCurOffset = dx;
         leverKnob.style.transform = `translateY(-50%) translateX(${dx}px)`;
       });
 
-      const endLeverDrag = () => {
+      const endLeverDrag = (e) => {
         if (!leverDragging) return;
+        if (e && e.pointerId !== undefined) {
+          try { elSideLever.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
         const maxTravel = getLeverMaxTravel();
-        const triggered = Math.abs(leverCurOffset) >= maxTravel * 0.65;
+        const draggedEnough = Math.abs(leverCurOffset) >= maxTravel * 0.35;
+        const clickedLever = !leverMoved;
         resetLeverPos();
-        if (triggered) {
+        if (draggedEnough || clickedLever) {
           fireLever();
         } else if (state.coinInserted && !state.isSpinning) {
           setStatus('請按住白色拉桿沿軌道往左滑到底撞上褐色卡榫！');
