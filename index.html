@@ -369,6 +369,8 @@
       width: 100%;
       height: 41%;
       overflow: hidden;
+      transform: translateZ(0);
+      will-change: transform;
       background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.14) 55%, rgba(20, 12, 8, 0.22) 100%);
       border-bottom: 3px solid rgba(230, 194, 91, 0.85);
       box-shadow:
@@ -700,10 +702,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       font-size: 11.5px;
       font-weight: 800;
       color: var(--brown-dark);
       margin-bottom: 8px;
+      white-space: nowrap;
     }
     .tray-title-main {
       color: #4a251b;
@@ -935,17 +939,33 @@
     @media (min-width: 861px) {
       main {
         flex: 0 0 auto;
-        margin: auto 0 12px;
-        padding-bottom: 4px;
-        gap: 48px;
+        margin: auto 0 8px;
+        padding-bottom: 0;
+        gap: 56px;
       }
       footer {
-        padding-top: 2px;
+        padding-top: 0;
+        padding-bottom: 14px;
         margin-bottom: auto;
       }
-      .side-left, .side-right {
-        width: 316px;
+      .status-dialogue {
+        max-width: 680px;
       }
+      .side-left, .side-right {
+        width: 344px;
+      }
+      .info-card {
+        padding: 13px 16px;
+      }
+      .step-list {
+        font-size: 12.5px;
+        gap: 7px;
+      }
+      .tray-title-main {
+        font-size: 13px;
+      }
+      .rot-left { left: -58px; }
+      .rot-right { right: -58px; }
       .true-sphere { width: 372px; height: 372px; }
       .zodiac-viewport { height: 132px; }
       .side-lever-wrap { width: 166px; height: 30px; }
@@ -954,6 +974,30 @@
       }
       .petal-base-wrap { width: 300px; height: 70px; margin-top: -22px; }
       .table-shadow { width: 324px; height: 22px; margin-top: -15px; }
+
+      /* 電腦版放大「推出粉紅籤詩紙捲」視窗與「籤詩」視窗 */
+      .sleeve-modal-box {
+        max-width: 560px;
+        padding: 22px 24px;
+        gap: 14px;
+      }
+      .sleeve-modal-title { font-size: 18px; }
+      .sleeve-modal-sub { font-size: 13px; }
+      .push-stage { height: 148px; }
+      .plastic-tube-hero { width: 196px; height: 44px; }
+      .paper-roll-hero { width: 176px; height: 30px; font-size: 11px; }
+      .push-tool-draggable { width: 250px; height: 32px; }
+      .btn-push-step, .btn-sleeve-cancel { padding: 12px; font-size: 14px; }
+
+      .fortune-slip-paper {
+        width: 368px;
+        max-height: 80dvh;
+        padding: 16px 14px;
+      }
+      .slip-title { font-size: 18px; }
+      .slip-vertical-text { height: 230px; font-size: 13.5px; }
+      .slip-actions { width: 368px; gap: 10px; }
+      .slip-btn { padding: 11px 8px; font-size: 13.5px; }
     }
 
     @media (max-width: 860px) {
@@ -1920,12 +1964,25 @@
 
     const canvas = document.getElementById('roulette-canvas');
     const ctx = canvas.getContext('2d');
+    let canvasCssW = 0;
+    let canvasCssH = 0;
+    let canvasDpr = 1;
 
     function resizeCanvas() {
-      const r = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = r.width * dpr;
-      canvas.height = r.height * dpr;
+      const dome = canvas.parentElement;
+      const r = (dome ? dome.getBoundingClientRect() : canvas.getBoundingClientRect());
+      const w = Math.max(1, Math.round(r.width));
+      const h = Math.max(1, Math.round(r.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH || canvasDpr !== dpr) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+        canvasDpr = dpr;
+      }
+      canvasCssW = w;
+      canvasCssH = h;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -1963,10 +2020,14 @@
     }
 
     function drawRoulette() {
-      const w = canvas.getBoundingClientRect().width;
-      const h = canvas.getBoundingClientRect().height;
+      resizeCanvas();
+      const w = canvasCssW;
+      const h = canvasCssH;
       if (!w || !h) return;
-      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
 
       const cx = w * 0.5, cy = h * 0.74;
       const rx = w * 0.44, ry = h * 0.25;
