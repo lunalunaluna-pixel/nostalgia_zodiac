@@ -1061,6 +1061,137 @@
     .slot-hole.coin-flash {
       animation: slotFlash 0.36s ease-out;
     }
+    /* V38 — 機身材質精修；所有新增光影均不攔截互動。 */
+    .machine-wrapper {
+      filter: drop-shadow(0 16px 12px rgba(19, 8, 3, .30))
+              drop-shadow(0 4px 3px rgba(23, 9, 3, .25));
+    }
+    .true-sphere {
+      isolation: isolate;
+      border-color: #26140e;
+      background:
+        radial-gradient(ellipse at 35% 22%, #b17b5c 0%, #603525 39%, #392016 65%, #1b0e09 100%);
+      box-shadow: inset 0 1px 1px #dbb28b80, inset 0 -8px 19px #180a07aa,
+                  0 1px 1px #e5a86f35;
+    }
+    /* 透明壓克力罩：柔和環境光、邊緣厚度與輕微暖色透射 */
+    .sphere-dome {
+      background:
+        radial-gradient(ellipse at 50% 82%, rgba(255,236,198,.16) 0%, transparent 65%),
+        radial-gradient(ellipse at 48% 36%, #ded2ba70 0%, #a5958260 62%, #483124a6 100%),
+        linear-gradient(180deg,#9b9081 0%,#bfb29a 61%,#574232 100%);
+      border-bottom-color: #9b713e;
+      box-shadow: inset 0 2px 3px #fffff4b0,
+                  inset 9px 0 13px #2d211d50, inset -9px 0 13px #33231966,
+                  inset 0 -5px 9px #33200d80, 0 2px 4px #190b0755;
+    }
+    .sphere-dome::after {
+      content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+      background:
+        linear-gradient(115deg, transparent 13%, #fff9ed15 17%, transparent 22%, transparent 73%, #fff7dc0e 79%, transparent 82%),
+        radial-gradient(ellipse at 48% 50%, transparent 54%, #3e2b241e 78%, #3d2d2060 100%);
+      box-shadow: inset 0 -1px 0 #ffe4b76f;
+    }
+    .dome-gloss-l {
+      top: 9%; left: 10%; width: 29%; height: 21%;
+      border-radius: 70% 30% 60% 40% / 65% 40% 60% 35%;
+      background: linear-gradient(160deg,#fffdf0bd 0%,#fff4d968 24%,#fff7df12 67%,transparent 88%);
+      filter: blur(1.3px); transform: rotate(-22deg);
+    }
+    .dome-gloss-r {
+      top: 16%; right: 8%; width: 6%; height: 34%;
+      border-radius: 50%;
+      background: linear-gradient(130deg,#fff4d75e, #fff8e00e 70%,transparent);
+      filter: blur(1px); transform: rotate(-26deg);
+    }
+    /* 深褐色模壓塑膠：球面亮帶、細緻顆粒與較深的邊緣 */
+    .sphere-body {
+      isolation:isolate;
+      background:
+        radial-gradient(ellipse 58% 30% at 31% 3%, #f8d7ad2b 0%, #ffd6b10b 42%, transparent 76%),
+        radial-gradient(ellipse 89% 105% at 38% 26%, transparent 20%, #1407044d 95%),
+        linear-gradient(90deg,#1b0c08 0%,#3b1b12 10%,#5c3021 24%,#75432f 43%,#633222 63%,#3b1b13 84%,#1c0b07 100%);
+      box-shadow: inset 0 1px 0 #b78c6280, inset 0 -10px 13px #12070499;
+    }
+    .sphere-body::before {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(ellipse at 30% 31%, #ffd8ab17 0%,transparent 45%),
+        repeating-linear-gradient(107deg,#e0b59606 0 1px,transparent 1px 4px),
+        repeating-linear-gradient(13deg,#160b0710 0 1px,transparent 1px 5px);
+      opacity:.78;
+    }
+    .sphere-body::after {
+      content:""; position:absolute; inset:0; z-index:20; pointer-events:none;
+      background:
+        radial-gradient(ellipse 18% 92% at 9% 27%,#ffe2bf0e,transparent 73%),
+        radial-gradient(ellipse 9% 95% at 90% 20%,#ffbd7d0c,transparent 80%);
+      border-radius:0 0 50% 50%;
+    }
+    .zodiac-viewport {
+      box-shadow: inset 0 1px 1px #1709056b, inset 0 -1px 0 #c68c5552;
+    }
+    .zodiac-viewport svg { filter: drop-shadow(0 1px 1px #21100788); }
+    .slot-hole, .zodiac-slot {
+      border-color:#a97e4b8c;
+      background:linear-gradient(180deg,#070301 0%,#120704 70%,#2e1b10 100%);
+      box-shadow:inset 0 2px 3px #000d, 0 1px 0 #d2a37755;
+    }
+    .slot-hole.active-slot, .zodiac-slot.active-center-slot { border-color:#e3ba57; }
+    .slot-hole.coin-ready, .zodiac-slot.coin-ready {
+      background:linear-gradient(90deg,#a86a2e,#f5ce6f,#fff3ce,#f3c86b,#a86a2e);
+      border-color:#f7d77f;
+      box-shadow:0 0 10px #ffd867ae;
+    }
+    .spec-band {
+      background:linear-gradient(90deg,#170b06,#4a2719 36%,#3a1e12 64%,#180b06);
+      border-top-color:#b28b4b;
+      border-bottom-color:#866032;
+      box-shadow: inset 0 1px 0 #fdd79838, 0 1px 2px #18080577;
+    }
+    .spec-marquee { color:#e8c98a; text-shadow:0 1px 0 #1d0d06; }
+    .globe-bottom-gloss {
+      background:
+        radial-gradient(ellipse 66% 65% at 38% 16%,#e9bd9522,transparent 77%),
+        radial-gradient(ellipse 86% 80% at 50% 100%,#15070480,transparent 75%);
+    }
+    .side-lever-wrap {
+      border-color:#805037;
+      background:linear-gradient(180deg,#160a05,#2c160e 46%,#3b2013);
+      box-shadow:inset 0 2px 4px #080301e0,0 1px 1px #e0af7b55;
+    }
+    .side-lever-track {
+      background:linear-gradient(180deg,#080402,#25190f 40%,#755637 96%);
+      box-shadow:inset 0 2px 3px #000c,0 1px 0 #c09a6550;
+    }
+    .side-lever-stopper {
+      background:linear-gradient(110deg,#9c6345 0%,#663723 40%,#32170d 100%);
+      border-color:#2b130b;
+      box-shadow:inset 1px 1px 1px #e3bc934d, 2px 1px 3px #0a0503bb;
+    }
+    .side-lever-knob {
+      background:linear-gradient(145deg,#fffdf5 0%,#f2e9d4 32%,#e2d5b6 72%,#c6b593 100%);
+      border-color:#b9ab8b;
+      box-shadow:inset 1px 1px 2px #fffef2, inset -1px -1px 1px #9f8b6d55,-2px 2px 4px #0905029c;
+    }
+    .petal-base-svg { filter:drop-shadow(0 2px 2px #16090580); }
+    .table-shadow {
+      background:radial-gradient(ellipse at center,#100703c4 0%,#1b0c0668 42%,transparent 74%);
+    }
+    .plastic-sleeve-btn {
+      background:linear-gradient(180deg,#fffdf0b5 0%,#f2e3b74a 24%,#fffbed5c 50%,#cab78f94 95%);
+      box-shadow:inset 0 2px 2px #fffef2c0,inset 0 -2px 3px #8d74545c,0 3px 6px #170b06a6;
+    }
+    .ntd-coin, .flying-coin {
+      background:
+        repeating-conic-gradient(from 0deg,#aeb2b30d 0deg 1deg,#36373714 1deg 2deg,transparent 2deg 6deg),
+        linear-gradient(140deg,#c0c2bc 0%,#e5e5de 25%,#aaa9a0 48%,#e5e2d6 65%,#797c77 100%);
+      border-color:#d2d1c6;
+      color:#53554d;
+      text-shadow:0 1px 0 #f4f0e1;
+      box-shadow:inset 0 0 0 2px #8b8c85, inset 0 0 0 3px #d7d6ca,0 4px 8px #1c0d0766;
+    }
+
   </style>
 </head>
 <body>
@@ -1151,11 +1282,11 @@
             <svg class="petal-base-svg" viewBox="0 0 240 62" fill="none">
               <defs>
                 <linearGradient id="baseGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#1b0b07" />
-                  <stop offset="28%" stop-color="#6b3728" />
-                  <stop offset="52%" stop-color="#4a251b" />
-                  <stop offset="78%" stop-color="#2e150e" />
-                  <stop offset="100%" stop-color="#150805" />
+                  <stop offset="0%" stop-color="#29140b" />
+                  <stop offset="28%" stop-color="#956044" />
+                  <stop offset="52%" stop-color="#68402b" />
+                  <stop offset="78%" stop-color="#3e2014" />
+                  <stop offset="100%" stop-color="#1b0b06" />
                 </linearGradient>
               </defs>
               <ellipse cx="120" cy="48" rx="108" ry="11.5" fill="url(#baseGrad)" stroke="#210f0a" stroke-width="2" />
@@ -1163,6 +1294,8 @@
               <path d="M90 12 L48 48 C62 53, 82 52, 96 47 L108 14 Z" fill="url(#baseGrad)" stroke="#26120c" stroke-width="1.2" />
               <path d="M150 12 L192 48 C178 53, 158 52, 144 47 L132 14 Z" fill="url(#baseGrad)" stroke="#26120c" stroke-width="1.2" />
               <path d="M108 10 L100 52 C113 55, 127 55, 140 52 L132 10 Z" fill="url(#baseGrad)" stroke="#26120c" stroke-width="1.2" />
+              <path d="M90 13 L50 47 Q69 51 91 47 M150 13 L190 47 Q172 51 149 47 M108 12 L101 51 Q120 55 139 51" stroke="#c18e65" stroke-width=".8" opacity=".48" fill="none" pointer-events="none"/>
+              <path d="M15 49 Q120 70 225 49" stroke="#b17a4e" stroke-width=".7" opacity=".33" fill="none" pointer-events="none"/>
               <ellipse cx="78" cy="46" rx="9" ry="3" fill="#c99a3b" opacity="0.4" />
               <ellipse cx="162" cy="46" rx="9" ry="3" fill="#c99a3b" opacity="0.4" />
               <ellipse cx="120" cy="49" rx="10" ry="2.8" fill="#c99a3b" opacity="0.36" />
@@ -2188,10 +2321,16 @@
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(cx, cy + 2, rx * 1.04, ry * 1.1, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#24140a';
+      const rim = ctx.createLinearGradient(cx, cy - ry, cx, cy + ry + 6);
+      rim.addColorStop(0, '#6d4a25');
+      rim.addColorStop(.28, '#dbb575');
+      rim.addColorStop(.53, '#7e572d');
+      rim.addColorStop(.79, '#c59b5e');
+      rim.addColorStop(1, '#3c2512');
+      ctx.fillStyle = '#2a1b11';
       ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#e6c25b';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = rim;
       ctx.stroke();
       ctx.restore();
 
@@ -2281,11 +2420,12 @@
 
       const baseY = cy + 2, topY = h * 0.2, halfW = rx * 0.42;
       const cg = ctx.createLinearGradient(cx - halfW, baseY, cx + halfW, baseY);
-      cg.addColorStop(0, '#b6bec8');
-      cg.addColorStop(0.3, '#f8fafc');
-      cg.addColorStop(0.5, '#ffffff');
-      cg.addColorStop(0.75, '#e2e8f0');
-      cg.addColorStop(1, '#8c96a4');
+      cg.addColorStop(0, '#77756c');
+      cg.addColorStop(0.25, '#dad8cd');
+      cg.addColorStop(0.43, '#f8f6e9');
+      cg.addColorStop(0.52, '#c5c2b7');
+      cg.addColorStop(0.75, '#e5e0d2');
+      cg.addColorStop(1, '#68685e');
 
       ctx.beginPath();
       ctx.moveTo(cx - halfW, baseY);
