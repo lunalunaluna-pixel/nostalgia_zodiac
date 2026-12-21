@@ -980,49 +980,209 @@
     .collection-list { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
     .col-item { background: #f5e2e9; border: 1px solid #b58399; border-radius: 10px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
 
+    /* =====================================================================
+       電腦版 (min-width: 861px) 質感重構 — 完全不影響手機版 (max-width: 860px)
+       ===================================================================== */
     @media (min-width: 861px) {
+      header {
+        max-width: 1180px;
+        padding: 16px 28px 0;
+      }
+      .header-actions {
+        gap: 10px;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+        background: linear-gradient(180deg, rgba(255, 251, 244, 0.94), rgba(242, 232, 214, 0.9));
+        border: 1.5px solid rgba(180, 134, 52, 0.55);
+        box-shadow: 0 4px 14px rgba(24, 10, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .icon-btn:hover {
+        transform: translateY(-1px);
+        background: #ffffff;
+        box-shadow: 0 6px 18px rgba(24, 10, 6, 0.28);
+      }
+
       main {
         flex: 0 0 auto;
-        margin: auto 0 8px;
-        padding-bottom: 0;
-        gap: 56px;
+        max-width: 1180px;
+        margin: auto 0 18px;
+        padding: 12px 28px 0;
+        gap: 64px;
+        align-items: center;
+        justify-content: center;
       }
+
+      .side-left, .side-right {
+        width: 288px;
+        gap: 16px;
+      }
+
+      /* 復古茶室木牌／米白卡紙質感面板 */
+      .info-card {
+        background: linear-gradient(180deg, rgba(253, 249, 241, 0.95) 0%, rgba(244, 234, 216, 0.92) 100%);
+        border: 1.5px solid rgba(168, 122, 46, 0.5);
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow:
+          0 16px 34px rgba(18, 8, 4, 0.28),
+          0 4px 10px rgba(18, 8, 4, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      }
+
+      .card-tag {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(44, 20, 14, 0.22);
+      }
+
+      .step-list {
+        font-size: 13px;
+        line-height: 1.6;
+        gap: 9px;
+        color: #3a231c;
+      }
+      .step-list li {
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: rgba(124, 67, 49, 0.12);
+        color: var(--brown-main);
+        font-size: 11px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .result-card {
+        gap: 14px;
+        padding: 15px 18px;
+      }
+      .result-ball {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+        border: 2.5px solid #c99a3b;
+        box-shadow:
+          inset 0 2px 4px rgba(255, 255, 255, 0.8),
+          0 4px 12px rgba(24, 10, 6, 0.25);
+      }
+      #roulette-result-label {
+        font-size: 15px !important;
+        margin-top: 2px;
+      }
+
+      /* 右側投幣零錢盤改為優雅直式置中卡片 */
+      .tray-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(124, 67, 49, 0.24);
+        white-space: normal;
+      }
+      .tray-title-main {
+        font-size: 17px;
+        letter-spacing: 0.1em;
+        color: var(--brown-dark);
+      }
+      .tray-header > span:nth-child(2) {
+        display: none;
+      }
+      .tray-header > span:last-child {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #6b4e43;
+      }
+      .tray-body {
+        gap: 16px;
+        padding-top: 2px;
+      }
+      .ntd-coin {
+        width: 78px;
+        height: 78px;
+      }
+      .coin-lg { font-size: 20px; }
+      .coin-sm { font-size: 11px; }
+
+      .action-stack {
+        gap: 9px;
+      }
+      .btn-primary {
+        min-height: 46px;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        letter-spacing: 0.04em;
+        transition: transform 0.14s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      }
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-1px);
+        filter: brightness(1.06);
+        box-shadow: 0 6px 16px rgba(24, 10, 6, 0.3);
+      }
+
+      /* 機台與左右旋轉鈕精修 */
+      .rot-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+        border: 1.5px solid rgba(124, 67, 49, 0.65);
+        background: linear-gradient(180deg, #fffdf9, #eadbc8);
+        box-shadow: 0 6px 16px rgba(18, 8, 4, 0.28);
+        transition: transform 0.14s ease, background 0.15s ease;
+      }
+      .rot-btn:hover {
+        background: #ffffff;
+        transform: translateY(-50%) scale(1.08);
+      }
+      .rot-left { left: -66px; }
+      .rot-right { right: -66px; }
+
+      .true-sphere { width: 384px; height: 384px; }
+      .zodiac-viewport { height: 136px; }
+      .side-lever-wrap { width: 172px; height: 30px; }
+      .side-lever-wrap.flicked .side-lever-knob {
+        transform: translateY(-50%) translateX(-114px) scale(0.96);
+      }
+      .petal-base-wrap { width: 308px; height: 72px; margin-top: -22px; }
+      .table-shadow { width: 336px; height: 24px; margin-top: -15px; }
+
+      /* 底部狀態列質感化 */
       footer {
-        padding-top: 0;
-        padding-bottom: 14px;
+        max-width: 1180px;
+        padding: 4px 28px 18px;
         margin-bottom: auto;
       }
       .status-dialogue {
-        max-width: 680px;
+        max-width: 620px;
+        min-height: 48px;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 13.5px;
+        letter-spacing: 0.02em;
+        justify-content: center;
+        text-align: center;
+        border: 1.5px solid rgba(230, 194, 91, 0.58);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 236, 179, 0.24);
       }
-      .side-left, .side-right {
-        width: 344px;
-      }
-      .info-card {
-        padding: 13px 16px;
-      }
-      .step-list {
-        font-size: 12.5px;
-        gap: 7px;
-      }
-      .tray-title-main {
-        font-size: 13px;
-      }
-      .rot-left { left: -58px; }
-      .rot-right { right: -58px; }
-      .true-sphere { width: 372px; height: 372px; }
-      .zodiac-viewport { height: 132px; }
-      .side-lever-wrap { width: 166px; height: 30px; }
-      .side-lever-wrap.flicked .side-lever-knob {
-        transform: translateY(-50%) translateX(-110px) scale(0.96);
-      }
-      .petal-base-wrap { width: 300px; height: 70px; margin-top: -22px; }
-      .table-shadow { width: 324px; height: 22px; margin-top: -15px; }
 
       /* 電腦版放大「推出粉紅籤詩紙捲」視窗與「籤詩」視窗 */
       .sleeve-modal-box {
         max-width: 560px;
-        padding: 22px 24px;
+        padding: 24px 26px;
         gap: 14px;
       }
       .sleeve-modal-title { font-size: 18px; }
@@ -1264,17 +1424,17 @@
       <div class="info-card">
         <span class="card-tag">實機操作</span>
         <ol class="step-list">
-          <li><span class="step-num">1.</span><span>左右拖曳<strong>球形機身</strong>對準星座。</span></li>
-          <li><span class="step-num">2.</span><span>將<strong>拾圓硬幣</strong>投入投幣縫（未投幣拉桿會鎖住）。</span></li>
-          <li><span class="step-num">3.</span><span>將機台上的<strong>白色拉桿沿軌道往左推</strong>撞上褐色卡榫！</span></li>
-          <li><span class="step-num">4.</span><span>點開底座吐出的<strong>塑膠圓筒套</strong>推出粉紅籤詩。</span></li>
+          <li><span class="step-num">1</span><span>左右拖曳<strong>球形機身</strong>對準星座。</span></li>
+          <li><span class="step-num">2</span><span>將<strong>拾圓硬幣</strong>投入投幣縫（未投幣拉桿會鎖住）。</span></li>
+          <li><span class="step-num">3</span><span>將機台上的<strong>白色拉桿沿軌道往左推</strong>撞上褐色卡榫！</span></li>
+          <li><span class="step-num">4</span><span>點開底座吐出的<strong>塑膠圓筒套</strong>推出粉紅籤詩。</span></li>
         </ol>
       </div>
 
       <div class="info-card result-card">
         <div class="result-ball" id="roulette-result-ball">?</div>
         <div>
-          <div style="font-size:10.5px;color:#6b4e43;font-weight:700;">轉盤鋼珠落點</div>
+          <div style="font-size:11px;color:#6b4e43;font-weight:700;">轉盤鋼珠落點</div>
           <div id="roulette-result-label" style="font-size:13px;font-weight:900;color:#2e150f;">尚未轉動</div>
         </div>
       </div>
@@ -1362,7 +1522,7 @@
         <div class="tray-header">
           <div class="tray-title-main">懷舊星座占卜機</div>
           <span>投幣零錢盤</span>
-          <span style="color:#6b4e43;">目前：<strong id="current-zodiac-name" style="color:#2e150f;">白羊座</strong></span>
+          <span style="color:#6b4e43;">目前星座：<strong id="current-zodiac-name" style="color:#2e150f;">白羊座</strong></span>
         </div>
         <div class="tray-body">
           <div id="draggable-coin" class="ntd-coin" draggable="true" title="拖曳至投幣孔，或直接點擊">
@@ -1870,26 +2030,6 @@
         `;
         elViewport.appendChild(el);
         zodiacNodes.push(el);
-      });
-    }
-
-    function initQuickBar() {
-      const bar = document.getElementById('quick-zodiac-bar');
-      bar.innerHTML = ZODIAC_DATA.map((z, i) => `
-        <button type="button" class="quick-zodiac-btn" data-idx="${i}">${z.zh}</button>
-      `).join('');
-      bar.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (state.isSpinning || state.coinInserted || state.isInsertingCoin) {
-            if (state.coinInserted) setStatus('已投幣鎖定星座，無法再更換喔！請先推動白色拉桿');
-            return;
-          }
-          const idx = Number(btn.dataset.idx);
-          const n = ZODIAC_DATA.length;
-          let diff = idx - state.targetDrumPos;
-          diff = ((diff % n) + n + n / 2) % n - n / 2;
-          state.targetDrumPos += diff;
-        });
       });
     }
 
