@@ -1602,7 +1602,27 @@
       ballRadiusRatio: 0.78,
       ballBounce: 0,
       lastSector: -1,
-      favorites: JSON.parse(localStorage.getItem('zodiac_favs_85872') || '[]')
+      favorites: (function () {
+        try {
+          const raw = JSON.parse(localStorage.getItem('zodiac_favs_85872') || '[]');
+          if (!Array.isArray(raw)) return [];
+          const seen = new Set();
+          const deduped = [];
+          for (const item of raw) {
+            const key = item && item.serial
+              ? `${item.serial}|${item.zodiac}|${item.num}`
+              : `${item && item.zodiac}|${item && item.num}|${item && item.rank}|${item && item.time}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              deduped.push(item);
+            }
+          }
+          localStorage.setItem('zodiac_favs_85872', JSON.stringify(deduped));
+          return deduped;
+        } catch (_) {
+          return [];
+        }
+      })()
     };
 
     const elViewport = document.getElementById('zodiac-drum-viewport');
@@ -1915,6 +1935,7 @@
         <p><strong style="color:#591529;">▲財運</strong>　${vf.wealth}</p>
       `;
 
+      syncSaveButtonState();
       document.getElementById('fortune-modal').classList.remove('hidden');
     }
 
@@ -1924,12 +1945,43 @@
       elFavCount.classList.toggle('hidden', n === 0);
     }
 
+    function isSameFavorite(a, b) {
+      if (!a || !b) return false;
+      if (a.serial && b.serial) {
+        return a.serial === b.serial && a.zodiac === b.zodiac && Number(a.num) === Number(b.num);
+      }
+      return a.zodiac === b.zodiac && Number(a.num) === Number(b.num) && a.rank === b.rank && a.time === b.time;
+    }
+
+    function syncSaveButtonState() {
+      const btn = document.getElementById('btn-save-slip');
+      if (!btn) return;
+      if (state.landedNumber === null || !state.currentSlip) {
+        btn.disabled = false;
+        btn.textContent = '★ 收藏';
+        return;
+      }
+      const z = ZODIAC_DATA[getSelectedIdx()];
+      const cols = state.currentSlip.columns;
+      const hitCol = cols.find(c => c.nums.includes(state.landedNumber)) || cols[2];
+      const candidate = {
+        zodiac: z.zh,
+        num: state.landedNumber,
+        rank: hitCol.rank,
+        serial: state.currentSlip.serial,
+        time: new Date().toLocaleDateString('zh-TW')
+      };
+      const exists = state.favorites.some(f => isSameFavorite(f, candidate));
+      btn.disabled = exists;
+      btn.textContent = exists ? '✓ 已收藏' : '★ 收藏';
+    }
+
     function saveCurrentFavorite() {
       if (state.landedNumber === null || !state.currentSlip) return;
       const z = ZODIAC_DATA[getSelectedIdx()];
       const cols = state.currentSlip.columns;
       const hitCol = cols.find(c => c.nums.includes(state.landedNumber)) || cols[2];
-      state.favorites.unshift({
+      const entry = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         zodiac: z.zh,
         zodiacEn: z.en,
@@ -1940,10 +1992,19 @@
         time: new Date().toLocaleDateString('zh-TW'),
         columns: JSON.parse(JSON.stringify(cols)),
         fortune: { ...state.currentSlip.fortune }
-      });
+      };
+
+      if (state.favorites.some(f => isSameFavorite(f, entry))) {
+        syncSaveButtonState();
+        setStatus(`這首籤詩（${entry.serial}）已經在收藏裡囉，不會重複收藏`);
+        return;
+      }
+
+      state.favorites.unshift(entry);
       state.favorites = state.favorites.slice(0, 20);
       localStorage.setItem('zodiac_favs_85872', JSON.stringify(state.favorites));
       updateFavBadge();
+      syncSaveButtonState();
       setStatus(`已收藏【${z.zh}・${state.landedNumber} 號 ${hitCol.rank}】`);
     }
 
@@ -2001,6 +2062,7 @@
       state.favorites.splice(index, 1);
       localStorage.setItem('zodiac_favs_85872', JSON.stringify(state.favorites));
       renderCollection();
+      syncSaveButtonState();
       setStatus(`已刪除收藏【${removed.zodiac}・${removed.num} 號】`);
     }
 
