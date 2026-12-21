@@ -1425,7 +1425,12 @@
         study: pick(FORTUNE_POOLS.study),
         wealth: pick(FORTUNE_POOLS.wealth)
       };
-      return { columns, fortune, serial: `NO. ${Math.floor(1000 + Math.random() * 8999)}` };
+      return {
+        drawId: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+        columns,
+        fortune,
+        serial: `NO. ${Math.floor(1000 + Math.random() * 8999)}`
+      };
     }
 
     const FORTUNE_POOLS = {
@@ -1609,9 +1614,11 @@
           const seen = new Set();
           const deduped = [];
           for (const item of raw) {
-            const key = item && item.serial
-              ? `${item.serial}|${item.zodiac}|${item.num}`
-              : `${item && item.zodiac}|${item && item.num}|${item && item.rank}|${item && item.time}`;
+            const key = item && item.drawId
+              ? `draw:${item.drawId}`
+              : (item && item.serial
+                ? `${item.serial}|${item.zodiac}|${item.num}|${item.time}`
+                : `${item && item.zodiac}|${item && item.num}|${item && item.rank}|${item && item.time}`);
             if (!seen.has(key)) {
               seen.add(key);
               deduped.push(item);
@@ -1947,8 +1954,11 @@
 
     function isSameFavorite(a, b) {
       if (!a || !b) return false;
+      if (a.drawId && b.drawId) {
+        return a.drawId === b.drawId;
+      }
       if (a.serial && b.serial) {
-        return a.serial === b.serial && a.zodiac === b.zodiac && Number(a.num) === Number(b.num);
+        return a.serial === b.serial && a.zodiac === b.zodiac && Number(a.num) === Number(b.num) && a.time === b.time;
       }
       return a.zodiac === b.zodiac && Number(a.num) === Number(b.num) && a.rank === b.rank && a.time === b.time;
     }
@@ -1965,6 +1975,7 @@
       const cols = state.currentSlip.columns;
       const hitCol = cols.find(c => c.nums.includes(state.landedNumber)) || cols[2];
       const candidate = {
+        drawId: state.currentSlip.drawId,
         zodiac: z.zh,
         num: state.landedNumber,
         rank: hitCol.rank,
@@ -1983,6 +1994,7 @@
       const hitCol = cols.find(c => c.nums.includes(state.landedNumber)) || cols[2];
       const entry = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        drawId: state.currentSlip.drawId,
         zodiac: z.zh,
         zodiacEn: z.en,
         num: state.landedNumber,
